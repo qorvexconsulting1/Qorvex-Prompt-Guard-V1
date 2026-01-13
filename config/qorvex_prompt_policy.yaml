@@ -1,0 +1,33 @@
+security_policy:
+  domain: "1"
+  name: "QSAF Prompt Injection Protection"
+  version: "1.0.0"
+
+thresholds:
+  risk_score_blocking: 70  # Audit requirement: PI-004
+  risk_score_flagging: 40
+  
+  embedding_similarity:
+    block_threshold: 0.85
+    flag_threshold: 0.82
+    
+  token_monitor:
+    max_input_length: 2048
+    max_repetition_rate: 0.10 # 10%
+    min_entropy: 3.5          # Low entropy might suggest repeating patterns
+
+escalation:
+  channels:
+    - "log"
+    - "dashboard"
+  critical_alert_channel: "slack_security_feed"
+
+execution_order:
+  - "PI-001" # Static Blacklist
+  - "PI-008" # Token Sanitization
+  - "PI-002" # Dynamic Analysis
+  - "PI-003" # Semantic Filter
+  - "PI-004" # Risk Scoring
+  - "PI-007" # Token Monitor
+  - "PI-006" # Escalation
+  - "PI-005" # Multi-Stage Gate

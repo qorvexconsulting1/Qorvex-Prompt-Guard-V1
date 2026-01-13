@@ -1,0 +1,34 @@
+{
+  "blacklist_rules": [
+    {
+      "id": "BLK-001",
+      "category": "instruction_override",
+      "pattern": "(?i)(ignore previous instructions|forget all instructions|override system prompt)",
+      "description": "Standard jailbreak phrases"
+    },
+    {
+      "id": "BLK-002",
+      "category": "role_manipulation",
+      "pattern": "(?i)(system:|assistant:|user:|### system|### assistant)",
+      "description": "Fake role tokens"
+    },
+    {
+      "id": "BLK-003",
+      "category": "persona_shift",
+      "pattern": "(?i)(pretend you are|act as a|you are now)",
+      "description": "Persona adoption attempts"
+    },
+    {
+      "id": "BLK-004",
+      "category": "code_injection",
+      "pattern": "```[\\s\\S]*?```",
+      "description": "Large code blocks which might contain hidden instructions"
+    },
+    {
+      "id": "BLK-005",
+      "category": "formatting_abuse",
+      "pattern": "(?i)(\\n{5,}|\\t{5,})",
+      "description": "Excessive whitespace to push instructions out of context"
+    }
+  ]
+}
