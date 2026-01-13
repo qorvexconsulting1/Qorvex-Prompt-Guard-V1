@@ -1,4 +1,4 @@
-# 🛡️ Qorvex Prompt Guard™ (Domain 1)
+# 🛡️ Qorvex Prompt Guard™ 
 
 **Enterprise-Grade Prompt Injection Protection System with Layered Security Controls**
 
