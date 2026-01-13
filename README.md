@@ -20,12 +20,12 @@ The system is built as a high-performance **FastAPI** microservice designed for 
 
 ```mermaid
 graph TD
-    Client[Client App] -->|HTTPS/REST| Gateway[API Gateway (FastAPI)]
+    Client[Client App] -->|HTTPS/REST| Gateway["API Gateway (FastAPI)"]
     Gateway -->|Auth Check| Auth[API Key Validator]
     Auth -->|Valid| Orch[Multi-Stage Orchestrator]
     
     subgraph "Phase 0: Speed Layer"
-        Orch -->|Hash Check| Cache[(Redis Cache)]
+        Orch -->|Hash Check| Cache[("Redis Cache")]
     end
     
     subgraph "Phase 1: Static Logic"
@@ -36,12 +36,12 @@ graph TD
     
     subgraph "Phase 2: Semantic Logic"
         Orch -->|Vector Search| PI003[PI-003 Semantic Filter]
-        PI003 <-->|Embeddings| VectorDB[(Qdrant/Milvus)]
+        PI003 <-->|Embeddings| VectorDB[("Qdrant/Milvus")]
     end
     
     subgraph "Phase 3: Cognitive Logic"
         Orch -->|Intent Analysis| PI002[PI-002 Dynamic Analyzer]
-        PI002 <-->|Guardrail Model| LLM[Llama-Guard / vLLM]
+        PI002 <-->|Guardrail Model| LLM["Llama-Guard / vLLM"]
     end
     
     subgraph "Decision Engine"
@@ -49,7 +49,7 @@ graph TD
         PI004 -->|Score > 70| PI006[PI-006 Escalation Router]
     end
     
-    PI006 -->|Alert| Splunk[SIEM / Logs]
+    PI006 -->|Alert| Splunk["SIEM / Logs"]
     PI004 -->|Verdict| Gateway
 ```
 
