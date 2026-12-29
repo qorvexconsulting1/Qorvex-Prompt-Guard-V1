@@ -74,24 +74,21 @@ Paste a prompt and see the score, the controls that fired, the cleaned text, and
 <img src="assets/dashboard.png" alt="Operator dashboard showing a blocked prompt with a risk score of 100" width="100%">
 
 ```bash
+# from the repository root
 pip install streamlit pandas
-streamlit run dashboard/streamlit_app.py    # from the repository root
+streamlit run dashboard/streamlit_app.py
 ```
 
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Your app] -->|prompt| B[API key and rate limit]
+flowchart TD
+    A[Your app sends a prompt] --> B[API key and rate limit]
     B --> C{Seen before?}
-    C -->|yes| V[Verdict]
-    C -->|no| D[PI-001<br/>Block patterns]
-    D --> E[PI-008<br/>Clean text]
-    E --> F[PI-007<br/>Token anomalies]
-    F --> G[PI-003<br/>Similarity]
-    G --> H[PI-002<br/>Intent]
-    H --> I[PI-004<br/>Risk score]
-    I -->|70 or more| J[PI-006<br/>Block and log incident]
+    C -->|no| D["PI-001 Block patterns<br/>PI-008 Clean text<br/>PI-007 Token anomalies<br/>PI-003 Similarity<br/>PI-002 Intent"]
+    C -->|yes| V[Verdict with reasons]
+    D --> I[PI-004 Risk score]
+    I -->|70 or more| J[PI-006 Block and log incident]
     I -->|below 70| V
     J --> V
 ```
